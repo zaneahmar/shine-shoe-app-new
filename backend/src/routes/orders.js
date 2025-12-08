@@ -47,6 +47,7 @@ router.get('/customer/:customerId', async (req, res) => {
 // Create order
 router.post('/', async (req, res) => {
   try {
+    console.log("Creating order with data:", req.body);
     const { customer_id, total_amount, status, shipping_address, items } = req.body;
     
     if (!customer_id || !total_amount) {
@@ -81,6 +82,10 @@ router.post('/', async (req, res) => {
 // Update order
 router.put('/:id', async (req, res) => {
   try {
+    const status = req.body.status;
+    if(status && status.toLowerCase() == 'delivered') {
+      const updateStatus = await Order.updateDeliverySatatus(req.params.id);
+    }
     const order = await Order.update(req.params.id, req.body);
     if (!order) {
       return res.status(404).json({ error: 'Order not found' });

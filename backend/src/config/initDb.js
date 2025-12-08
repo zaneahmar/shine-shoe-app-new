@@ -31,6 +31,7 @@ const initializeDatabase = async () => {
         cost DECIMAL(10, 2),
         sku VARCHAR(50) UNIQUE NOT NULL,
         category VARCHAR(50),
+        hsn_code VARCHAR(20),
         stock_quantity INT DEFAULT 0,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -102,7 +103,8 @@ const initializeDatabase = async () => {
     await pool.query(`
       CREATE TABLE IF NOT EXISTS billing (
         id SERIAL PRIMARY KEY,
-        order_id INT NOT NULL REFERENCES orders(id),
+        order_id INT REFERENCES orders(id),
+        sale_id VARCHAR(100),
         customer_id INT NOT NULL REFERENCES customers(id),
         invoice_number VARCHAR(50) UNIQUE,
         amount DECIMAL(10, 2) NOT NULL,

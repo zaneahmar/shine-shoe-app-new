@@ -3,10 +3,47 @@ const pool = require('../config/database');
 const Order = {
   getAll: async () => {
     const result = await pool.query(`
-      SELECT o.*, c.name as customer_name, c.email 
-      FROM orders o 
-      JOIN customers c ON o.customer_id = c.id 
-      ORDER BY o.created_at DESC
+      SELECT 
+    o.id,
+    o.customer_id,
+    o.order_date,
+    o.total_amount,
+    o.status,
+    o.shipping_address,
+    o.notes,
+    o.created_at,
+    o.updated_at,
+
+    c.name  AS customer_name,
+    c.email,
+
+    string_agg(DISTINCT p.category, ', ') AS category,
+    string_agg(DISTINCT p.name, ', ')     AS product_name
+
+FROM orders o
+JOIN customers c 
+  ON o.customer_id = c.id
+
+JOIN order_items ot 
+  ON ot.order_id = o.id
+
+JOIN products p 
+  ON p.id = ot.product_id
+
+GROUP BY
+    o.id,
+    o.customer_id,
+    o.order_date,
+    o.total_amount,
+    o.status,
+    o.shipping_address,
+    o.notes,
+    o.created_at,
+    o.updated_at,
+    c.name,
+    c.email
+
+ORDER BY o.created_at DESC;
     `);
     return result.rows;
   },
@@ -158,6 +195,11 @@ const Order = {
     const result = await pool.query('SELECT * FROM orders WHERE customer_id = $1 ORDER BY created_at DESC', [customerId]);
     return result.rows;
   },
+  updateDeliverySatatus: async (id, updated_at) => {
+    const result = await pool.query(`update billing set status = 'Paid', updated_at = now() where order_id = $1`, [id]);
+    return result.rows;
+  }
+
 };
 
 module.exports = Order;
