@@ -1,0 +1,7 @@
+{
+    "apps" : [{
+        "name"        : "shine-shoe-app",
+        "script"      : "src/app.js",
+        "watch"       : true
+    }]
+}

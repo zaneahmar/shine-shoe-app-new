@@ -1,0 +1,62 @@
+.sales h1 {
+  margin-bottom: 1.5rem;
+}
+
+.sales-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.sales-header h1 {
+  margin: 0;
+}
+
+.sale-items {
+  background-color: #f7fafc;
+  padding: 1.5rem;
+  border-radius: 4px;
+  margin: 1.5rem 0;
+}
+
+.sale-items h3 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.sale-total {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid #e2e8f0;
+  text-align: right;
+  color: #667eea;
+  font-size: 1.1rem;
+}
+
+.sales-list {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 2rem;
+  overflow-x: auto;
+}
+
+.sales-list h2 {
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+@media (max-width: 768px) {
+  .sales-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sales-list {
+    overflow-x: auto;
+  }
+}
